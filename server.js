@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildDashboard } from './src/app.js';
-import { config, ensureDataDir, getPublicConfig } from './src/config.js';
+import { config, ensureDataDir } from './src/config.js';
 import {
   refreshAll,
   refreshDueModules,
@@ -37,7 +37,6 @@ const SLUG_TO_MODULE = {
   'ai-news': 'aiNews',
   ainnews: 'aiNews',
   aiNews: 'aiNews',
-  douyin: 'douyin',
   github: 'github',
   chill: 'chill',
 };
@@ -342,7 +341,7 @@ async function start() {
     console.log('  Friede Daily · 信息聚合站');
     console.log(`  http://localhost:${port}`);
     console.log(`  每 ${config.refreshIntervalHours} 小时自动更新 · 支持手动刷新`);
-    console.log(`  抖音开放平台：${getPublicConfig().douyin.configured ? '已配置' : '未配置（将展示示例数据）'}`);
+    console.log('  抖音热点：TopHub 外部榜单入口');
     console.log('');
   });
 

@@ -5,10 +5,9 @@ import { nowIso } from './utils.js';
 
 const SCHEMA_VERSION = 1;
 
-export const MODULE_IDS = ['douyin', 'github', 'aiNews', 'chill'];
+export const MODULE_IDS = ['github', 'aiNews', 'chill'];
 
 export const MODULE_META = {
-  douyin: { title: '抖音热点视频', source: '抖音开放平台' },
   github: { title: 'GitHub 热门 AI 项目', source: 'GitHub Search API' },
   aiNews: { title: 'AI 热点资讯', source: '公开 RSS 聚合' },
   chill: { title: '摸摸鱼资讯', source: '资讯平台聚合' },

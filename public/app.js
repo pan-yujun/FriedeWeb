@@ -14,7 +14,6 @@ const app = {
 };
 
 const MODULE_LABELS = {
-  douyin: '抖音热点',
   github: 'GitHub 趋势',
   aiNews: 'AI 资讯',
   chill: '摸鱼资讯',
@@ -22,7 +21,6 @@ const MODULE_LABELS = {
 };
 
 const SLUG_TO_MODULE = {
-  douyin: 'douyin',
   github: 'github',
   'ai-news': 'aiNews',
   chill: 'chill',
@@ -198,28 +196,21 @@ function emptyState(title, description, hint = '') {
     </div>`;
 }
 
-function noticeFor(module, { douyin = false } = {}) {
+function noticeFor(module) {
   if (!module) return '';
-  const isPublicFallback = douyin && module.mode === 'public';
-  const show = module.status === 'fallback' || module.status === 'error' || isPublicFallback;
+  const show = module.status === 'fallback' || module.status === 'error';
   if (!show) return '';
   const tone = module.status === 'error' ? 'error' : 'warn';
   const title =
     module.status === 'fallback'
       ? '当前展示备用内容'
-      : module.status === 'error'
-        ? '这个数据源暂时不可用'
-        : '已切换到备用数据源';
-  const docsLink =
-    douyin && !app.data?.config?.douyin?.configured
-      ? ` <a href="${esc(app.data.config.douyin.docsUrl)}" target="_blank" rel="noopener noreferrer">配置抖音开放平台 →</a>`
-      : '';
+      : '这个数据源暂时不可用';
   return `
     <div class="module-notice" data-tone="${tone}">
       ${icon('alert')}
       <div>
         <strong>${esc(title)}</strong>
-        ${module.note ? ` ${esc(module.note)}` : ''}${docsLink}
+        ${module.note ? ` ${esc(module.note)}` : ''}
         ${module.error ? `<span class="notice-detail">${esc(truncateText(module.error, 180))}</span>` : ''}
       </div>
     </div>`;
@@ -389,12 +380,13 @@ function schedulePoll() {
 
 function renderStats() {
   const { stats, modules } = app.data;
+  const moduleCount = stats.moduleCount || Object.keys(modules).length;
   const total = (stats.totalItems || 0) + (stats.inspirationCount || 0);
   const totalElement = $('#stat-items');
   const liveElement = $('#stat-live');
   const updatedElement = $('#stat-updated');
   if (totalElement) totalElement.textContent = total ? total.toLocaleString('zh-CN') : '—';
-  if (liveElement) liveElement.textContent = `${stats.liveModules || 0}/4`;
+  if (liveElement) liveElement.textContent = `${stats.liveModules || 0}/${moduleCount}`;
   if (updatedElement) {
     updatedElement.textContent = stats.lastUpdatedAt ? relTime(stats.lastUpdatedAt) : '同步中';
     updatedElement.dataset.relTime = stats.lastUpdatedAt || '';
@@ -403,14 +395,19 @@ function renderStats() {
 
   const navCounts = {
     'nav-count-inspiration': stats.inspirationCount,
-    'nav-count-douyin': modules.douyin?.items?.length,
+    'nav-count-douyin': '↗',
     'nav-count-github': modules.github?.items?.length,
     'nav-count-ai': modules.aiNews?.items?.length,
     'nav-count-chill': app.data.platforms?.length,
   };
   for (const [id, count] of Object.entries(navCounts)) {
     const element = document.getElementById(id);
-    if (element) element.textContent = count == null ? '—' : String(count).padStart(2, '0');
+    if (!element) continue;
+    if (typeof count === 'string') {
+      element.textContent = count;
+    } else {
+      element.textContent = count == null ? '—' : String(count).padStart(2, '0');
+    }
   }
 
   renderSidebarStatus();
@@ -424,22 +421,23 @@ function renderSidebarStatus() {
 
   const { stats } = app.data;
   const modules = Object.values(app.data.modules || {});
+  const moduleCount = stats.moduleCount || modules.length;
   const busy = app.data.refreshing?.length > 0 || app.manualBusy.size > 0;
   const hasError = modules.some((module) => module.status === 'error');
   const hasFallback = modules.some((module) => module.status === 'fallback');
 
-  if (busy && stats.liveModules < 4) {
+  if (busy && stats.liveModules < moduleCount) {
     dot.dataset.state = 'loading';
     status.textContent = '正在同步数据源';
-  } else if (stats.liveModules === 4) {
+  } else if (stats.liveModules === moduleCount) {
     dot.dataset.state = 'live';
     status.textContent = '全部数据源在线';
   } else if (hasError && !stats.liveModules) {
     dot.dataset.state = 'error';
     status.textContent = '数据源连接异常';
-  } else if (hasFallback || stats.liveModules < 4) {
+  } else if (hasFallback || stats.liveModules < moduleCount) {
     dot.dataset.state = hasError ? 'error' : 'fallback';
-    status.textContent = `${stats.liveModules} 个实时源 · ${4 - stats.liveModules} 个备用`;
+    status.textContent = `${stats.liveModules} 个实时源 · ${moduleCount - stats.liveModules} 个备用`;
   } else {
     dot.dataset.state = 'loading';
     status.textContent = '正在连接数据源';
@@ -547,54 +545,6 @@ function renderInspirations() {
   container.innerHTML = featureHtml + sideHtml;
   const updated = $('#inspiration-updated');
   if (updated) updated.textContent = `${inspirations.length} 条 · 本地保存`;
-}
-
-/* ============================================================
-   Render: Douyin
-   ============================================================ */
-
-function renderDouyin() {
-  const module = moduleById('douyin');
-  const grid = $('#douyin-grid');
-  if (!module || !grid) return;
-  setUpdated($('#douyin-updated'), module);
-  renderNotice('douyin-notice', module, { douyin: true });
-
-  if (!module.items?.length) {
-    grid.innerHTML = emptyState('还没有抖音榜单', '数据源正在准备中，稍候刷新一下。');
-    return;
-  }
-
-  grid.innerHTML = module.items
-    .map((item, index) => {
-      const url = safeUrl(item.url);
-      const cover = safeUrl(item.cover);
-      const hotWord = String(item.hotWords || '').split(',')[0];
-      const stats = [
-        Number(item.playCount) > 0 ? `播放 ${formatCount(item.playCount)}` : '',
-        Number(item.diggCount) > 0 ? `赞 ${formatCount(item.diggCount)}` : '',
-      ].filter(Boolean);
-      const title = item.title || '抖音热门视频';
-      return `
-        <a class="douyin-card" href="${esc(url || 'https://www.douyin.com/hot')}" target="_blank" rel="noopener noreferrer"
-          data-search="${esc(searchText(title, item.author, item.hotWords))}" title="${esc(title)}">
-          <div class="cover-fallback cover-${index % 6}" data-glyph="${esc(String(title).slice(0, 1))}"></div>
-          ${cover ? `<img class="douyin-cover" src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-remove-on-error="true" />` : ''}
-          <div class="douyin-shade"></div>
-          <div class="douyin-top">
-            <span class="rank-badge">NO.${String(item.rank || index + 1).padStart(2, '0')}</span>
-            <span class="card-play">${icon('play')}</span>
-          </div>
-          ${item.demo ? '<span class="demo-badge">示例</span>' : ''}
-          <div class="douyin-content">
-            ${hotWord ? `<span class="douyin-hotword"># ${esc(hotWord)}</span>` : ''}
-            <h3 class="douyin-title">${esc(title)}</h3>
-            <p class="douyin-author">${esc(item.author || '抖音创作者')}</p>
-            ${stats.length ? `<div class="douyin-stats">${stats.map((stat) => `<span>${esc(stat)}</span>`).join('')}</div>` : ''}
-          </div>
-        </a>`;
-    })
-    .join('');
 }
 
 /* ============================================================
@@ -836,7 +786,6 @@ function renderAll() {
   if (!app.data) return;
   renderStats();
   renderInspirations();
-  renderDouyin();
   renderGithub();
   renderAiNews();
   renderChill();
@@ -948,8 +897,16 @@ function openSettings() {
     return;
   }
   const { modules, config, stats } = app.data;
+  const externalRow = `
+    <div class="status-row">
+      <span class="status-dot" data-state="live"></span>
+      <span class="status-row-main">
+        <strong>抖音热点</strong>
+        <span>今日热榜 TopHub 外部入口 · 不抓取内容</span>
+      </span>
+      <span class="status-pill live">外链</span>
+    </div>`;
   const rows = [
-    ['douyin', '抖音热点视频', config.douyin.configured ? '开放平台已配置' : '未配置 · 当前可能展示示例数据'],
     ['github', 'GitHub 热门项目', config.github.configured ? '使用 Personal Access Token' : '匿名 Search API'],
     ['aiNews', 'AI 热点资讯', '公开 RSS 聚合 · 按相关度排序'],
     ['chill', '摸摸鱼资讯', '公开 RSS + 16 个平台入口'],
@@ -974,23 +931,16 @@ function openSettings() {
       <button class="modal-close" type="button" data-action="close-modal" aria-label="关闭">${icon('close')}</button>
       <span class="modal-kicker">DATA SOURCES / SETUP</span>
       <h2>数据源设置</h2>
-      <p class="modal-sub">四个模块各自缓存 24 小时，也支持随时手动刷新。密钥只从服务端 <code>.env</code> 读取，不会下发到浏览器。</p>
-      <div class="status-list">${rows}</div>
+      <p class="modal-sub">三个自动更新模块各自缓存 24 小时，也支持随时手动刷新；抖音热点为 TopHub 外部入口。密钥只从服务端 <code>.env</code> 读取，不会下发到浏览器。</p>
+      <div class="status-list">${externalRow}${rows}</div>
       <div class="setup-note">
-        <strong>抖音热榜需要开放平台授权。</strong>
-        创建「网站应用」并申请「抖音热门视频榜单」能力（scope：<code>data.external.billboard_hot_video</code>）后，把
-        <code>DOUYIN_CLIENT_KEY</code> 与 <code>DOUYIN_CLIENT_SECRET</code> 写入项目根目录的 <code>.env</code>，重启服务即可。
-        <a href="${esc(config.douyin.docsUrl)}" target="_blank" rel="noopener noreferrer">查看能力接入文档 →</a>
+        <strong>抖音热点已改为 TopHub 外链。</strong>
+        原开放平台拉取与示例数据均已移除，不再需要抖音应用凭证。点击页面上的「抖音热点」卡片或按钮，即可前往
+        <a href="https://tophub.today/n/3QeLNZwv7k" target="_blank" rel="noopener noreferrer">今日热榜对应榜单 →</a>
       </div>
       <div class="code-block" id="env-snippet"># .env
 PORT=4399
 REFRESH_INTERVAL_HOURS=24
-
-# 抖音开放平台 · 热门视频榜能力
-DOUYIN_CLIENT_KEY=your_client_key
-DOUYIN_CLIENT_SECRET=your_client_secret
-# 也可以直接填已签发的 client token
-DOUYIN_ACCESS_TOKEN=
 
 # GitHub（可选，配置后额度更高）
 GITHUB_TOKEN=
@@ -999,7 +949,7 @@ GITHUB_TOKEN=
 ENABLE_DEMO_FALLBACK=true</div>
       <button class="btn btn-ghost" type="button" style="margin-top:8px" data-action="copy-code" data-target="env-snippet">${icon('copy')} 复制配置模板</button>
       <div class="modal-actions">
-        <span class="status-row-main" style="flex:1"><strong style="font-size:10px">当前状态</strong><span>${stats.liveModules}/4 实时源 · ${stats.totalItems} 条聚合内容 · 每 ${config.refreshIntervalHours} 小时更新</span></span>
+        <span class="status-row-main" style="flex:1"><strong style="font-size:10px">当前状态</strong><span>${stats.liveModules}/${stats.moduleCount} 实时源 · ${stats.totalItems} 条聚合内容 · 每 ${config.refreshIntervalHours} 小时更新</span></span>
         <button class="btn btn-primary" type="button" data-action="refresh-all">${icon('refresh')} 立即刷新全部</button>
       </div>`,
     { wide: true, label: '数据源设置' },
@@ -1035,7 +985,7 @@ async function doRefresh(moduleId) {
   }
   app.manualBusy.add(moduleId);
   if (moduleId === 'all') {
-    ['douyin', 'github', 'aiNews', 'chill'].forEach((id) => app.manualBusy.add(id));
+    ['github', 'aiNews', 'chill'].forEach((id) => app.manualBusy.add(id));
   }
   syncBusyStates();
   const label = MODULE_LABELS[moduleId] || moduleId;
@@ -1058,7 +1008,7 @@ async function doRefresh(moduleId) {
   } finally {
     app.manualBusy.delete(moduleId);
     if (moduleId === 'all') {
-      ['douyin', 'github', 'aiNews', 'chill'].forEach((id) => app.manualBusy.delete(id));
+      ['github', 'aiNews', 'chill'].forEach((id) => app.manualBusy.delete(id));
     }
     syncBusyStates();
   }

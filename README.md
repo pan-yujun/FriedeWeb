@@ -1,22 +1,22 @@
 # Friede Daily · 把世界收进一页
 
-一个无前端框架、无运行时依赖的个人信息聚合站。把个人灵感、抖音热点、GitHub AI 趋势、AI 资讯与摸鱼入口收在同一个页面里，使用暖纸张质感的编辑排版，支持明暗主题与移动端。
+一个无前端框架、无运行时依赖的个人信息聚合站。把个人灵感、TopHub 抖音热点、GitHub AI 趋势、AI 资讯与摸鱼入口收在同一个页面里，使用暖纸张质感的编辑排版，支持明暗主题与移动端。
 
-> 默认即开即用。抖音真实热榜需要抖音开放平台的应用凭证与「热门视频榜」能力授权；未配置时会明确展示示例数据，而不是伪装成真实榜单。
+> 抖音热点已移除原开放平台抓取和示例数据，改为 [今日热榜 TopHub](https://tophub.today/n/3QeLNZwv7k) 外部入口。页面不再搬运该榜单内容，点击即可前往实时榜单。
 
 ## 功能
 
 | 模块 | 内容 | 更新方式 | 跳转 |
 | --- | --- | --- | --- |
 | 灵感手记 | 本地持久化的个人笔记，预置 1 篇测试文章 | 手动新增 / 编辑 / 删除 | 本地 |
-| 抖音热点视频 | 抖音开放平台「热门视频榜」最近 24 小时 Top 10 | 每 24 小时自动 + 手动刷新 | 视频播放页 |
+| 抖音热点 | 今日热榜 TopHub 外部榜单入口 | 外部实时页面，无需本站刷新 | [TopHub](https://tophub.today/n/3QeLNZwv7k) |
 | GitHub 热门项目 | Topic `ai` / `artificial-intelligence` 中 Star 最多的 5 个项目，附 [Git 镜像站](https://git.hiwiki.org/zh-CN) 入口 | 每 24 小时自动 + 手动刷新 | 原仓库 / Git 镜像站 |
 | AI 热点资讯 | 从公开 RSS 抓取，按来源权重、时效、AI 相关度排序 | 每 24 小时自动 + 手动刷新 | 原文 |
 | 摸摸鱼资讯 | 16 个资讯/社区平台入口 + 8 条轻松读物 | 每 24 小时自动 + 手动刷新 | 各平台 / 原文 |
 
 其他细节：
 
-- 每个数据模块独立缓存，持久化到 `data/state.json`，服务重启后不会丢失。
+- 三个自动更新模块独立缓存，持久化到 `data/state.json`，服务重启后不会丢失。
 - 拉取失败的模块 15 分钟后自动重试；正常模块 24 小时后更新。
 - 页面支持全局搜索、移动端侧边栏、暗色主题、复制 `.env` 模板、键盘快捷键。
 - 所有外部链接使用新标签页打开，并带 `rel="noopener noreferrer"`。
@@ -55,42 +55,23 @@ Copy-Item .env.example .env
 PORT=4399
 REFRESH_INTERVAL_HOURS=24
 
-DOUYIN_CLIENT_KEY=
-DOUYIN_CLIENT_SECRET=
-# 或者直接配置已签发的 client token
-DOUYIN_ACCESS_TOKEN=
-
 # 可选：提高 GitHub API 额度
 GITHUB_TOKEN=
 
 ENABLE_DEMO_FALLBACK=true
 ```
 
-## 抖音开放平台接入
-
-真实抖音榜单必须完成以下步骤：
-
-1. 登录 [抖音开放平台](https://developer.open-douyin.com/)，创建一个「网站应用」。
-2. 在控制台的能力中心申请 **「抖音热门视频榜单」** 能力。
-   - 能力文档：<https://developer.open-douyin.com/capacity-center-page/capacity-detail/7180577040481910795>
-   - 所需 scope：`data.external.billboard_hot_video`
-   - 平台审核通常需要 2–3 个工作日。
-3. 在应用详情中获取 `Client Key` 与 `Client Secret`，写入 `.env`：
-   ```dotenv
-   DOUYIN_CLIENT_KEY=your_client_key
-   DOUYIN_CLIENT_SECRET=your_client_secret
-   ```
-4. 重启服务。服务端会自动调用 `POST /oauth/client_token/` 获取 client token，再调用：
-   ```text
-   GET https://open.douyin.com/data/extern/billboard/hot_video/
-   ```
-5. 如果能力未授权，接口会返回类似 `2190004 应用未授权`。此时需要回到能力中心确认能力已通过审核，而不是重复刷新。
-
-如果你已经有一个有效的 client token，也可以直接填写 `DOUYIN_ACCESS_TOKEN`，会跳过换取 token 的步骤。
-
-> 未配置凭证时，服务会尝试抖音公网榜单备用接口；如果公网接口也没有数据，则展示带有「示例」标记的演示卡片，并在模块顶部说明原因。
-
 ## 数据源说明
+
+### 抖音热点 · TopHub
+
+原抖音开放平台拉取、client token、示例卡片和刷新逻辑均已移除。模块现在是一个整块外链卡片，指向：
+
+```text
+https://tophub.today/n/3QeLNZwv7k
+```
+
+该页面由 TopHub 维护，实时榜单和热度以源站为准。本站不抓取、不缓存、不在本地渲染榜单内容。
 
 ### GitHub 热门 AI 项目
 
@@ -144,7 +125,6 @@ source_weight + recency + ai_relevance + title_signal
 │  ├─ platforms.js           # 摸鱼平台入口
 │  ├─ utils.js               # 网络、HTML、时间、URL 安全工具
 │  └─ services/
-│     ├─ douyin.js           # 抖音开放平台 client_token + 热榜
 │     ├─ github.js           # GitHub Search API
 │     └─ news.js             # AI 资讯 / 摸鱼读物模块
 ├─ public/
@@ -164,8 +144,7 @@ source_weight + recency + ai_relevance + title_signal
 | GET | `/api/dashboard` | 页面全量数据、配置状态与刷新状态 |
 | GET | `/api/health` | 健康检查与各模块状态 |
 | GET | `/api/config` | 不含密钥的公开配置 |
-| POST | `/api/refresh/all` | 强制刷新全部模块 |
-| POST | `/api/refresh/douyin` | 强制刷新抖音热榜 |
+| POST | `/api/refresh/all` | 强制刷新三个自动更新模块 |
 | POST | `/api/refresh/github` | 强制刷新 GitHub 趋势 |
 | POST | `/api/refresh/ai-news` | 强制刷新 AI 资讯 |
 | POST | `/api/refresh/chill` | 强制刷新摸鱼读物 |
@@ -195,16 +174,16 @@ source_weight + recency + ai_relevance + title_signal
 
 ## 安全与合规
 
-- 不绕过登录、验证码或平台反爬机制；抖音部分只调用开放平台授权接口，并保留公网备用源作为降级。
+- TopHub 模块只做外链跳转，不抓取或绕过其访问控制。
 - 对外部 HTML/RSS 做标签清理、URL 协议白名单（仅 http/https）和前端转义，避免 XSS。
 - 页面设置了 CSP、`nosniff`、`frame-ancestors 'none'` 等安全响应头。
 - 状态文件为本地单机持久化；如果要部署到多实例，请把 `store.js` 替换成数据库实现。
-- 请遵守抖音开放平台、GitHub 与各 RSS 来源的使用条款，不要高频抓取或公开再分发受限制的数据。
+- 请遵守 GitHub、TopHub 与各 RSS 来源的使用条款，不要高频抓取或公开再分发受限制的数据。
 
 ## 常见问题
 
-**页面里抖音卡片带「示例」标记？**  
-没有配置开放平台凭证，或凭证/能力尚未生效。按上面的步骤配置后，在页面上点「抖音热点」的刷新按钮即可。
+**抖音热点为什么只有一个跳转卡片？**  
+该模块已按要求改为 TopHub 外部入口，不再在站内拉取、缓存或展示榜单内容。
 
 **GitHub 只显示示例项目？**  
 通常是 API 触发限流或网络失败。配置 `GITHUB_TOKEN`，或在 15 分钟后自动重试。
@@ -213,7 +192,7 @@ source_weight + recency + ai_relevance + title_signal
 公开 RSS 会偶发超时或返回 403，模块会保留其他成功来源，不会因为一个源失败而整体失败。
 
 **数据多久更新一次？**  
-正常模块 24 小时；拉取失败或使用示例数据的模块 15 分钟后重试。手动刷新会立即执行并重置下一次自动更新时间。
+三个自动更新模块正常为 24 小时；拉取失败或使用示例数据的模块 15 分钟后重试。手动刷新会立即执行并重置下一次自动更新时间。
 
 **测试灵感在哪？**  
 首次启动时会自动写入 `data/state.json`，标题是「在信息洪流里，给自己留一盏小灯」。之后可以自由编辑或删除。

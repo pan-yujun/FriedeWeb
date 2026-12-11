@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "把世界收进一页的个人信息聚合站：灵感、抖音热榜、GitHub 趋势、AI 资讯与摸鱼入口。",
+  "description": "把世界收进一页的个人信息聚合站：灵感、TopHub 热点、GitHub 趋势、AI 资讯与摸鱼入口。",
   "engines": {
     "node": ">=20.12"
   },

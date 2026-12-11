@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Friede Daily：把世界收进一页。个人灵感、抖音热点、GitHub AI 趋势、AI 资讯与摸鱼入口的信息聚合站。"
+      content="Friede Daily：把世界收进一页。个人灵感、TopHub 热点、GitHub AI 趋势、AI 资讯与摸鱼入口的信息聚合站。"
     />
     <title>Friede Daily · 把世界收进一页</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -89,7 +89,7 @@
             <svg class="icon"><use href="#i-bolt" /></svg><span>灵感手记</span><b id="nav-count-inspiration">01</b>
           </a>
           <a href="#douyin" data-nav="douyin">
-            <svg class="icon"><use href="#i-video" /></svg><span>抖音热点</span><b id="nav-count-douyin">10</b>
+            <svg class="icon"><use href="#i-video" /></svg><span>抖音热点</span><b id="nav-count-douyin">↗</b>
           </a>
           <a href="#github" data-nav="github">
             <svg class="icon"><use href="#i-github" /></svg><span>GitHub 趋势</span><b id="nav-count-github">10</b>
@@ -232,23 +232,48 @@
             <div class="section-title">
               <span class="section-index">02</span>
               <div>
-                <span class="section-kicker">DOUYIN / TRENDING VIDEO</span>
-                <h2>抖音热点视频</h2>
+                <span class="section-kicker">HOT LIST / TOPHUB</span>
+                <h2>抖音热点</h2>
               </div>
             </div>
             <div class="section-actions">
-              <span class="section-updated" id="douyin-updated">等待同步</span>
-              <button class="round-btn small" type="button" data-action="refresh" data-module="douyin" aria-label="刷新抖音热点">
-                <svg class="icon"><use href="#i-refresh" /></svg>
-              </button>
+              <span class="section-updated">外部榜单</span>
+              <a class="section-link" href="https://tophub.today/n/3QeLNZwv7k" target="_blank" rel="noopener noreferrer">
+                <span>TOP HUB</span>
+                <svg class="icon"><use href="#i-arrow" /></svg>
+              </a>
             </div>
           </div>
-          <p class="section-desc reveal">最近 24 小时最热的 10 条视频，每 24 小时自动拉取一次；点击卡片直达视频。</p>
-          <div id="douyin-notice" class="module-notice" hidden></div>
-          <div class="douyin-grid" id="douyin-grid" aria-live="polite">
-            <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
-            <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
-          </div>
+          <p class="section-desc reveal">原抖音开放平台榜单与示例数据已移除，改由今日热榜提供外部入口。实时榜单、热度和完整排行，点击前往 TopHub 查看。</p>
+          <a class="external-hot" href="https://tophub.today/n/3QeLNZwv7k" target="_blank" rel="noopener noreferrer"
+            data-search="抖音 热点 榜单 今日热榜 tophub 实时 热搜">
+            <div class="external-hot-copy">
+              <div class="external-hot-eyebrow">
+                <span class="external-live">LIVE EXTERNAL</span>
+                <span>TOPHUB.TODAY</span>
+              </div>
+              <h3>抖音热点榜<span>，去热榜现场。</span></h3>
+              <p>不在这里搬运二手榜单。完整排行、实时热度与上榜历史，都交给今日热榜。</p>
+              <span class="external-hot-cta">
+                打开今日热榜
+                <svg class="icon"><use href="#i-arrow" /></svg>
+              </span>
+            </div>
+            <div class="external-hot-board" aria-hidden="true">
+              <div class="board-top">
+                <span>TOPHUB / DOUYIN</span>
+                <span class="board-live"><i></i> LIVE</span>
+              </div>
+              <div class="board-rows">
+                <div class="board-row"><span>01</span><i style="--bar: 92%"></i><b></b></div>
+                <div class="board-row"><span>02</span><i style="--bar: 78%"></i><b></b></div>
+                <div class="board-row"><span>03</span><i style="--bar: 66%"></i><b></b></div>
+                <div class="board-row"><span>04</span><i style="--bar: 54%"></i><b></b></div>
+                <div class="board-row"><span>05</span><i style="--bar: 43%"></i><b></b></div>
+              </div>
+              <div class="board-foot">REAL-TIME RANKING · SOURCE MAINTAINED</div>
+            </div>
+          </a>
         </section>
 
         <section class="section" id="github" data-section="github">
@@ -333,11 +358,11 @@
           <div class="footer-mark">F<span>.</span></div>
           <div class="footer-copy">
             <strong>把信息变少，把生活变大。</strong>
-            <p>数据来自公开接口与 RSS，已做 24 小时缓存。请遵守各平台使用条款。</p>
+            <p>自动更新内容来自公开接口与 RSS，并做 24 小时缓存；外部入口以源站为准。请遵守各平台使用条款。</p>
           </div>
           <div class="footer-right">
             <button type="button" class="footer-link" data-action="open-settings">数据源设置</button>
-            <a class="footer-link" href="https://developer.open-douyin.com/" target="_blank" rel="noopener noreferrer">抖音开放平台 <svg class="icon"><use href="#i-external" /></svg></a>
+            <a class="footer-link" href="https://tophub.today/n/3QeLNZwv7k" target="_blank" rel="noopener noreferrer">今日热榜 TopHub <svg class="icon"><use href="#i-external" /></svg></a>
             <span>BUILT WITH CARE · <span id="footer-year-2">2026</span></span>
           </div>
         </footer>

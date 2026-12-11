@@ -33,13 +33,6 @@ export const config = {
   schedulerTickMs: 5 * 60 * 1000,
   retryIntervalMs: 15 * 60 * 1000,
   demoFallback: toBool(process.env.ENABLE_DEMO_FALLBACK, true),
-  douyin: {
-    clientKey: process.env.DOUYIN_CLIENT_KEY?.trim() || '',
-    clientSecret: process.env.DOUYIN_CLIENT_SECRET?.trim() || '',
-    accessToken: process.env.DOUYIN_ACCESS_TOKEN?.trim() || '',
-    apiBase: 'https://open.douyin.com',
-    publicBillboardUrl: 'https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/aweme/',
-  },
   github: {
     token: process.env.GITHUB_TOKEN?.trim() || '',
     apiBase: 'https://api.github.com',
@@ -49,22 +42,14 @@ export const config = {
 export const refreshIntervalMs = config.refreshIntervalHours * 60 * 60 * 1000;
 
 export function getPublicConfig() {
-  const douyinMode = config.douyin.accessToken
-    ? 'access_token'
-    : config.douyin.clientKey && config.douyin.clientSecret
-      ? 'client_credentials'
-      : 'unconfigured';
-
   return {
     appName: 'Friede Daily',
     version: '1.0.0',
     refreshIntervalHours: config.refreshIntervalHours,
     demoFallback: config.demoFallback,
-    douyin: {
-      configured: douyinMode !== 'unconfigured',
-      mode: douyinMode,
-      docsUrl: 'https://developer.open-douyin.com/capacity-center-page/capacity-detail/7180577040481910795',
-      scope: 'data.external.billboard_hot_video',
+    tophub: {
+      url: 'https://tophub.today/n/3QeLNZwv7k',
+      name: '今日热榜 TopHub',
     },
     github: {
       configured: Boolean(config.github.token),

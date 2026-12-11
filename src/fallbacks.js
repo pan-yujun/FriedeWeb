@@ -1,32 +1,3 @@
-const DEMO_DOUYIN_TITLES = [
-  ['把一张照片变成会呼吸的夏天', '小满的取景框'],
-  ['凌晨四点的城市，居然这么安静', '夜行胶片'],
-  ['我用 AI 复原了外婆的老照片', '阿岚的片场'],
-  ['挑战用一百元改造出租屋', '住进风里'],
-  ['原来古人早就把浪漫写明白了', '一只竹简'],
-  ['第一次拍到银河，手抖到不行', '山野观测站'],
-  ['设计师的桌面，到底能有多乱', '桌面研究所'],
-  ['十分钟搞定的夏日冰咖啡', '厨房小剧场'],
-  ['当我把猫放进跑步机', '猫猫观察员'],
-  ['毕业前，再走一遍这条小路', '校园慢镜头'],
-];
-
-export function getDouyinFallback() {
-  return DEMO_DOUYIN_TITLES.map(([title, author], index) => ({
-    rank: index + 1,
-    title,
-    author,
-    cover: '',
-    url: 'https://www.douyin.com/hot',
-    playCount: null,
-    diggCount: null,
-    commentCount: null,
-    hotWords: index % 3 === 0 ? 'AI创作,生活记录' : '生活,治愈',
-    hotValue: null,
-    demo: true,
-  }));
-}
-
 export function getGithubFallback() {
   const projects = [
     {

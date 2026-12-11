@@ -1,6 +1,5 @@
 import { config } from './config.js';
-import { getAiNewsFallback, getChillFallback, getDouyinFallback, getGithubFallback } from './fallbacks.js';
-import { fetchDouyinHot } from './services/douyin.js';
+import { getAiNewsFallback, getChillFallback, getGithubFallback } from './fallbacks.js';
 import { fetchGithubTrending } from './services/github.js';
 import { fetchAiNews, fetchChillNews } from './services/news.js';
 import {
@@ -14,14 +13,12 @@ import {
 import { cleanErrorMessage, nowIso } from './utils.js';
 
 const PROVIDERS = {
-  douyin: fetchDouyinHot,
   github: fetchGithubTrending,
   aiNews: fetchAiNews,
   chill: fetchChillNews,
 };
 
 const FALLBACKS = {
-  douyin: getDouyinFallback,
   github: getGithubFallback,
   aiNews: getAiNewsFallback,
   chill: getChillFallback,

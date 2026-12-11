@@ -50,9 +50,10 @@ test('cleanErrorMessage 截断过长错误', () => {
   assert.ok(message.length <= 221);
 });
 
-test('初始状态包含一条测试灵感与四个空模块', () => {
+test('初始状态包含一条测试灵感与三个空模块', () => {
   const state = createInitialState();
   assert.equal(state.inspirations.length, 1);
+  assert.equal(MODULE_IDS.length, 3);
   assert.ok(state.inspirations[0].title.includes('信息洪流'));
   assert.ok(state.inspirations[0].content.length > 50);
   for (const id of MODULE_IDS) {
