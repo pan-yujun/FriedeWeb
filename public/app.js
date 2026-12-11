@@ -1007,7 +1007,6 @@ ENABLE_DEMO_FALLBACK=true</div>
 }
 
 function openConfirm({ title, message, confirmText = '确认', danger = false, onConfirm }) {
-  app.confirmHandler = onConfirm;
   openModal(
     `
       <button class="modal-close" type="button" data-action="close-modal" aria-label="关闭">${icon('close')}</button>
@@ -1020,6 +1019,8 @@ function openConfirm({ title, message, confirmText = '确认', danger = false, o
       </div>`,
     { narrow: true, label: title },
   );
+  // openModal 会重置上一次的回调，因此必须在弹窗打开后再登记。
+  app.confirmHandler = onConfirm;
 }
 
 /* ============================================================

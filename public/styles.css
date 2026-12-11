@@ -1061,6 +1061,49 @@ ol {
   padding-bottom: 4px;
 }
 
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.section-link .icon {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.25s var(--ease);
+}
+
+.section-link:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.section-link:hover .icon {
+  transform: translate(1px, -1px);
+}
+
+.inline-link {
+  color: var(--accent-deep);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: border-color 0.2s;
+}
+
+.inline-link:hover {
+  border-color: var(--accent);
+}
+
 .section-updated {
   color: var(--faint);
   font-family: var(--font-mono);

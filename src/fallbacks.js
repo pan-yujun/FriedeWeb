@@ -121,22 +121,24 @@ export function getGithubFallback() {
     },
   ];
 
-  return projects.map((project, index) => ({
-    rank: index + 1,
-    name: project.fullName.split('/')[1],
-    fullName: project.fullName,
-    description: project.description,
-    url: `https://github.com/${project.fullName}`,
-    homepage: '',
-    stars: project.stars,
-    forks: project.forks,
-    language: project.language,
-    topics: project.topics,
-    owner: project.fullName.split('/')[0],
-    ownerAvatar: project.avatar,
-    updatedAt: null,
-    demo: true,
-  }));
+  return projects
+    .map((project, index) => ({
+      rank: index + 1,
+      name: project.fullName.split('/')[1],
+      fullName: project.fullName,
+      description: project.description,
+      url: `https://github.com/${project.fullName}`,
+      homepage: '',
+      stars: project.stars,
+      forks: project.forks,
+      language: project.language,
+      topics: project.topics,
+      owner: project.fullName.split('/')[0],
+      ownerAvatar: project.avatar,
+      updatedAt: null,
+      demo: true,
+    }))
+    .slice(0, 5);
 }
 
 const AI_FALLBACK_SOURCES = [

@@ -11,6 +11,7 @@ import {
   truncate,
 } from '../src/utils.js';
 import { createInitialState, MODULE_IDS } from '../src/store.js';
+import { getGithubFallback } from '../src/fallbacks.js';
 
 test('decodeEntities 支持命名与数字实体', () => {
   assert.equal(decodeEntities('A &amp; B &#38; C &#x26; D'), 'A & B & C & D');
@@ -59,4 +60,14 @@ test('初始状态包含一条测试灵感与四个空模块', () => {
     assert.equal(state.modules[id].status, 'idle');
     assert.deepEqual(state.modules[id].items, []);
   }
+});
+
+test('GitHub 备用项目固定为 5 个且顺序连续', () => {
+  const items = getGithubFallback();
+  assert.equal(items.length, 5);
+  assert.deepEqual(
+    items.map((item) => item.rank),
+    [1, 2, 3, 4, 5],
+  );
+  assert.ok(items.every((item) => item.url.startsWith('https://github.com/')));
 });

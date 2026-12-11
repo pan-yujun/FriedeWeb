@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | 灵感手记 | 本地持久化的个人笔记，预置 1 篇测试文章 | 手动新增 / 编辑 / 删除 | 本地 |
 | 抖音热点视频 | 抖音开放平台「热门视频榜」最近 24 小时 Top 10 | 每 24 小时自动 + 手动刷新 | 视频播放页 |
-| GitHub 热门项目 | Topic `ai` / `artificial-intelligence` 中 Star 最多的 10 个项目 | 每 24 小时自动 + 手动刷新 | 原仓库 |
+| GitHub 热门项目 | Topic `ai` / `artificial-intelligence` 中 Star 最多的 5 个项目，附 [Git 镜像站](https://git.hiwiki.org/zh-CN) 入口 | 每 24 小时自动 + 手动刷新 | 原仓库 / Git 镜像站 |
 | AI 热点资讯 | 从公开 RSS 抓取，按来源权重、时效、AI 相关度排序 | 每 24 小时自动 + 手动刷新 | 原文 |
 | 摸摸鱼资讯 | 16 个资讯/社区平台入口 + 8 条轻松读物 | 每 24 小时自动 + 手动刷新 | 各平台 / 原文 |
 
@@ -101,7 +101,7 @@ GET /search/repositories?q=topic:ai+stars:>1000&sort=stars&order=desc
 GET /search/repositories?q=topic:artificial-intelligence+stars:>1000&sort=stars&order=desc
 ```
 
-合并结果、过滤 fork / archived / awesome 列表后按 Star 降序取前 10。Star 是请求时的快照。未配置 `GITHUB_TOKEN` 时使用匿名额度（Search API 约 10 次/分钟），配置 token 后更稳定。
+合并结果、过滤 fork / archived / awesome 列表后按 Star 降序取前 5。Star 是请求时的快照。未配置 `GITHUB_TOKEN` 时使用匿名额度（Search API 约 10 次/分钟），配置 token 后更稳定。模块标题旁与说明文字中均提供 [Git 镜像站](https://git.hiwiki.org/zh-CN) 跳转入口。
 
 ### AI 热点资讯
 

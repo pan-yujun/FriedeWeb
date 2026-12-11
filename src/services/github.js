@@ -84,7 +84,7 @@ export async function fetchGithubTrending() {
 
   const items = merged
     .sort((a, b) => (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0))
-    .slice(0, 10)
+    .slice(0, 5)
     .map(normalizeRepo);
 
   const liveBatches = batches.filter((batch) => batch.items.length);
@@ -93,7 +93,7 @@ export async function fetchGithubTrending() {
       items,
       status: 'live',
       source: 'GitHub Search API',
-      note: '按 Topic「ai / artificial-intelligence」筛选，以 Star 数降序取前 10；Star 为拉取时快照。',
+      note: '按 Topic「ai / artificial-intelligence」筛选，以 Star 数降序取前 5；Star 为拉取时快照。',
       error: errors.length ? errors.join('；') : null,
       meta: {
         queries: QUERIES,
@@ -112,7 +112,7 @@ export async function fetchGithubTrending() {
       source: '示例数据',
       note: 'GitHub API 暂时不可用，当前展示一组经典 AI 开源项目。点击刷新或稍后重试即可恢复实时趋势。',
       error: errorMessage,
-      meta: { authenticated: Boolean(config.github.token), returned: 10 },
+      meta: { authenticated: Boolean(config.github.token), returned: 5 },
     };
   }
 
