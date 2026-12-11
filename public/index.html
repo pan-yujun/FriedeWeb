@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Friede Daily：把世界收进一页。个人灵感、抖音热点、GitHub AI 趋势、AI 资讯与摸鱼入口的信息聚合站。"
+    />
+    <title>Friede Daily · 把世界收进一页</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="nav-backdrop" data-action="close-nav" aria-hidden="true"></div>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 2.8c.4 4.6 2.2 6.4 6.8 6.8-4.6.4-6.4 2.2-6.8 6.8-.4-4.6-2.2-6.4-6.8-6.8 4.6-.4 6.4-2.2 6.8-6.8Z" />
+        <path d="M19 15.4c.2 2.2 1.1 3.1 3.3 3.3-2.2.2-3.1 1.1-3.3 3.3-.2-2.2-1.1-3.1-3.3-3.3 2.2-.2 3.1-1.1 3.3-3.3Z" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2-8 12h6l-1 8 8-12h-6l1-8Z" /></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24">
+        <rect x="2.5" y="5" width="14" height="14" rx="3" />
+        <path d="m16.5 10 4.2-2.4a.8.8 0 0 1 1.2.7v7.4a.8.8 0 0 1-1.2.7L16.5 14" />
+        <path d="m8.7 9.3 3.2 2.7-3.2 2.7V9.3Z" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M15 22v-4a4 4 0 0 0-1-3.1c3.4-.4 6.5-1.7 6.5-7A5.8 5.8 0 0 0 19 3.4 5.4 5.4 0 0 0 18.9 0S17.6-.4 15 1.4a15 15 0 0 0-6 0C6.4-.4 5.1 0 5.1 0a5.4 5.4 0 0 0-.1 3.4A5.8 5.8 0 0 0 3.5 7.9c0 5.3 3.1 6.6 6.5 7A4 4 0 0 0 9 18v4" />
+        <path d="M9 19c-4.3 1.2-4.3-2.1-6-2.6" />
+      </symbol>
+      <symbol id="i-news" viewBox="0 0 24 24">
+        <path d="M4 4.5h13.5A2.5 2.5 0 0 1 20 7v12.5H6.5A2.5 2.5 0 0 1 4 17V4.5Z" />
+        <path d="M20 8h1.5A1.5 1.5 0 0 1 23 9.5V17a2.5 2.5 0 0 1-3 2.4" />
+        <path d="M7.5 8h7M7.5 11.5h9M7.5 15h5" />
+      </symbol>
+      <symbol id="i-fish" viewBox="0 0 24 24">
+        <path d="M3 12s3.5-5 8.5-5c4.1 0 6.8 3 8.1 5-1.3 2-4 5-8.1 5C6.5 17 3 12 3 12Z" />
+        <path d="M12.7 7.3 16 3.8V9M12.7 16.7 16 20.2V15" />
+        <circle cx="8" cy="11" r=".8" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5" />
+        <path d="M4 17v-5h5" />
+        <path d="M6.1 9a7 7 0 0 1 11.4-2L20 9M4 15l2.5 2a7 7 0 0 0 11.4-2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.7 5.3 4 4M4 20l4.2-.8L20 7.4a2.8 2.8 0 0 0-4-4L4.8 15.2 4 20Z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l.8 13h9.4l.8-13M10 11v5M14 11v5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" /></symbol>
+      <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" /><circle cx="18" cy="5" r="2" /><circle cx="12" cy="19" r="2" /><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 9v5M12 17.2v.1" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="m9 3 6 6M14 2l8 8-4 1-5 5v4l-3 2-2-7-3-3 2-3h4l5-5 1-4Z" /></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H5V6h5v5Zm0 0c0 4-2 6-5 7M20 11h-5V6h5v5Zm0 0c0 4-2 6-5 7" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" /><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></symbol>
+      <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 19a1 1 0 1 0 0 .01M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10" /></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Friede Daily 首页">
+          <span class="brand-mark">F<span>.</span></span>
+          <span class="brand-text"><strong>FRIEDE DAILY</strong><small>信息聚合站</small></span>
+        </a>
+
+        <p class="side-label">浏览 / BROWSE</p>
+        <nav class="side-nav" aria-label="页面导航">
+          <a href="#overview" data-nav="overview" class="active">
+            <svg class="icon"><use href="#i-spark" /></svg><span>今日概览</span><b>00</b>
+          </a>
+          <a href="#inspiration" data-nav="inspiration">
+            <svg class="icon"><use href="#i-bolt" /></svg><span>灵感手记</span><b id="nav-count-inspiration">01</b>
+          </a>
+          <a href="#douyin" data-nav="douyin">
+            <svg class="icon"><use href="#i-video" /></svg><span>抖音热点</span><b id="nav-count-douyin">10</b>
+          </a>
+          <a href="#github" data-nav="github">
+            <svg class="icon"><use href="#i-github" /></svg><span>GitHub 趋势</span><b id="nav-count-github">10</b>
+          </a>
+          <a href="#ai-news" data-nav="ai-news">
+            <svg class="icon"><use href="#i-news" /></svg><span>AI 资讯</span><b id="nav-count-ai">12</b>
+          </a>
+          <a href="#chill" data-nav="chill">
+            <svg class="icon"><use href="#i-fish" /></svg><span>摸摸鱼</span><b id="nav-count-chill">16</b>
+          </a>
+        </nav>
+
+        <div class="side-spacer"></div>
+
+        <div class="sidebar-card">
+          <div class="live-row">
+            <span class="status-dot" id="side-dot" data-state="loading"></span>
+            <strong id="side-status">正在连接数据源</strong>
+          </div>
+          <p id="side-next">每 24 小时自动更新</p>
+          <button class="side-settings" type="button" data-action="open-settings">
+            <svg class="icon"><use href="#i-settings" /></svg>
+            <span>数据源设置</span>
+            <svg class="icon side-arrow"><use href="#i-arrow" /></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-foot">
+          <span>CURATED, NOT ALGORITHMIC</span>
+          <span>© <span id="footer-year">2026</span> FRIEDE</span>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" data-action="toggle-nav" aria-label="打开导航">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <div class="crumb"><span>HOME</span><i>/</i><strong>TODAY</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box" for="global-search">
+              <svg class="icon"><use href="#i-search" /></svg>
+              <input id="global-search" type="search" placeholder="搜索灵感、项目、资讯…" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <button class="round-btn" type="button" data-action="toggle-theme" aria-label="切换明暗主题">
+              <svg class="icon theme-icon-light"><use href="#i-sun" /></svg>
+              <svg class="icon theme-icon-dark"><use href="#i-moon" /></svg>
+            </button>
+            <button class="refresh-all" type="button" data-action="refresh-all">
+              <svg class="icon"><use href="#i-refresh" /></svg>
+              <span>全部刷新</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero" id="overview">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span>YOUR DAILY SIGNAL</span>
+              <span class="eyebrow-dot"></span>
+              <span id="hero-date">正在校准时间</span>
+            </div>
+            <h1>把世界，<br /><em>收进一页。</em></h1>
+            <p class="hero-sub">
+              灵感、热榜、开源与资讯。<br />
+              少一点算法投喂，多一点主动选择。
+            </p>
+            <div class="hero-metrics">
+              <div class="metric">
+                <strong id="stat-items">—</strong>
+                <span>条内容</span>
+              </div>
+              <div class="metric">
+                <strong id="stat-live">—</strong>
+                <span>个实时源</span>
+              </div>
+              <div class="metric metric-wide">
+                <strong id="stat-updated">同步中</strong>
+                <span>最近更新</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art reveal" aria-hidden="true">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="orbit orbit-c"></div>
+            <div class="orbit-core">
+              <span>EST.</span>
+              <strong>2026</strong>
+              <span>DAILY</span>
+            </div>
+            <span class="orbit-tag tag-1">IDEAS</span>
+            <span class="orbit-tag tag-2">SIGNALS</span>
+            <span class="orbit-tag tag-3">OPEN SOURCE</span>
+            <span class="orbit-dot dot-1"></span>
+            <span class="orbit-dot dot-2"></span>
+            <span class="orbit-dot dot-3"></span>
+            <span class="orbit-index">NO. <b id="hero-issue">001</b></span>
+          </div>
+        </section>
+
+        <div class="signal-strip" aria-hidden="true">
+          <div class="marquee-track" id="signal-marquee">
+            <span>灵感手记</span><i>✳</i><span>抖音热点</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i>
+            <span>AI SIGNALS</span><i>✳</i><span>摸摸鱼</span><i>✳</i><span>CURATED, NOT ALGORITHMIC</span><i>✳</i>
+            <span>灵感手记</span><i>✳</i><span>抖音热点</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i>
+            <span>AI SIGNALS</span><i>✳</i><span>摸摸鱼</span><i>✳</i><span>CURATED, NOT ALGORITHMIC</span><i>✳</i>
+          </div>
+        </div>
+
+        <div class="search-summary" id="search-summary" hidden></div>
+
+        <section class="section" id="inspiration" data-section="inspiration">
+          <div class="section-head reveal">
+            <div class="section-title">
+              <span class="section-index">01</span>
+              <div>
+                <span class="section-kicker">IDEAS / NOTES</span>
+                <h2>灵感手记</h2>
+              </div>
+            </div>
+            <div class="section-actions">
+              <span class="section-updated" id="inspiration-updated">本地保存</span>
+              <button class="round-btn small" type="button" data-action="focus-composer" aria-label="新建灵感">
+                <svg class="icon"><use href="#i-plus" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="section-desc reveal">把一闪而过的念头留下来。这里没有推荐算法，只有你亲手写下的句子。</p>
+          <div class="inspiration-layout" id="inspiration-layout">
+            <div class="skeleton skeleton-feature"></div>
+            <div class="skeleton skeleton-side"></div>
+          </div>
+        </section>
+
+        <section class="section" id="douyin" data-section="douyin">
+          <div class="section-head reveal">
+            <div class="section-title">
+              <span class="section-index">02</span>
+              <div>
+                <span class="section-kicker">DOUYIN / TRENDING VIDEO</span>
+                <h2>抖音热点视频</h2>
+              </div>
+            </div>
+            <div class="section-actions">
+              <span class="section-updated" id="douyin-updated">等待同步</span>
+              <button class="round-btn small" type="button" data-action="refresh" data-module="douyin" aria-label="刷新抖音热点">
+                <svg class="icon"><use href="#i-refresh" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="section-desc reveal">最近 24 小时最热的 10 条视频，每 24 小时自动拉取一次；点击卡片直达视频。</p>
+          <div id="douyin-notice" class="module-notice" hidden></div>
+          <div class="douyin-grid" id="douyin-grid" aria-live="polite">
+            <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+          </div>
+        </section>
+
+        <section class="section" id="github" data-section="github">
+          <div class="section-head reveal">
+            <div class="section-title">
+              <span class="section-index">03</span>
+              <div>
+                <span class="section-kicker">OPEN SOURCE / AI PROJECTS</span>
+                <h2>GitHub 热门 AI 项目</h2>
+              </div>
+            </div>
+            <div class="section-actions">
+              <span class="section-updated" id="github-updated">等待同步</span>
+              <button class="round-btn small" type="button" data-action="refresh" data-module="github" aria-label="刷新 GitHub 趋势">
+                <svg class="icon"><use href="#i-refresh" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="section-desc reveal">AI 相关项目里 Star 最多的 10 个，每 24 小时更新一次。点击进入原仓库。</p>
+          <div id="github-notice" class="module-notice" hidden></div>
+          <div class="repo-grid" id="github-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="ai-news" data-section="ai-news">
+          <div class="section-head reveal">
+            <div class="section-title">
+              <span class="section-index">04</span>
+              <div>
+                <span class="section-kicker">SIGNAL / ARTIFICIAL INTELLIGENCE</span>
+                <h2>AI 热点资讯</h2>
+              </div>
+            </div>
+            <div class="section-actions">
+              <span class="section-updated" id="ai-updated">等待同步</span>
+              <button class="round-btn small" type="button" data-action="refresh" data-module="ai-news" aria-label="刷新 AI 资讯">
+                <svg class="icon"><use href="#i-refresh" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="section-desc reveal">从公网资讯源中筛选、排序，只留下值得展开的 AI 动态。点击跳转原文。</p>
+          <div id="ai-notice" class="module-notice" hidden></div>
+          <div class="ai-layout" id="ai-news-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section section-chill" id="chill" data-section="chill">
+          <div class="section-head reveal">
+            <div class="section-title">
+              <span class="section-index">05</span>
+              <div>
+                <span class="section-kicker">TAKE A BREAK / AGGREGATOR</span>
+                <h2>摸摸鱼资讯</h2>
+              </div>
+            </div>
+            <div class="section-actions">
+              <span class="section-updated" id="chill-updated">等待同步</span>
+              <button class="round-btn small" type="button" data-action="refresh" data-module="chill" aria-label="刷新摸鱼资讯">
+                <svg class="icon"><use href="#i-refresh" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="section-desc reveal">正经事做累了，就去别处看看。聚合常用资讯平台，点击即转，不绕路。</p>
+          <div class="chill-toolbar">
+            <div class="chips" id="platform-tabs" role="tablist" aria-label="平台分类"></div>
+            <span class="toolbar-note"><svg class="icon"><use href="#i-arrow" /></svg> 新标签页打开</span>
+          </div>
+          <div id="chill-notice" class="module-notice" hidden></div>
+          <div class="platform-grid" id="platform-grid" aria-live="polite"></div>
+          <div class="chill-news-block">
+            <div class="chill-news-head">
+              <h3>今日摸鱼读物</h3>
+              <span>来自公开 RSS · 点击标题跳转</span>
+            </div>
+            <div class="chill-news" id="chill-news" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-mark">F<span>.</span></div>
+          <div class="footer-copy">
+            <strong>把信息变少，把生活变大。</strong>
+            <p>数据来自公开接口与 RSS，已做 24 小时缓存。请遵守各平台使用条款。</p>
+          </div>
+          <div class="footer-right">
+            <button type="button" class="footer-link" data-action="open-settings">数据源设置</button>
+            <a class="footer-link" href="https://developer.open-douyin.com/" target="_blank" rel="noopener noreferrer">抖音开放平台 <svg class="icon"><use href="#i-external" /></svg></a>
+            <span>BUILT WITH CARE · <span id="footer-year-2">2026</span></span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+    <div id="modal-root"></div>
+    <noscript><div class="noscript">请启用 JavaScript 以加载聚合内容。</div></noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

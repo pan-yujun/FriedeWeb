@@ -1,0 +1,16 @@
+{
+  "name": "friede-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把世界收进一页的个人信息聚合站：灵感、抖音热榜、GitHub 趋势、AI 资讯与摸鱼入口。",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/run.mjs",
+    "check": "node --check server.js && node --check src/app.js && node --check public/app.js"
+  }
+}
